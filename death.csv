@@ -1,0 +1,3 @@
+death_record_id,full_name,dob,date_of_death,gender,address,district,state,beneficiary_id,aadhaar_number
+D001,Ramesh Kumar,1978-06-10,2026-01-15,M,House 12 Main Road,Pune,Maharashtra,B001,111122223333
+D002,Sita Devi,1960-03-05,2025-12-25,F,Ward 4 Ganesh Nagar,Pune,Maharashtra,,111122223336

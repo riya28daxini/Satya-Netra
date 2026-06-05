@@ -1,0 +1,5 @@
+beneficiary_id,aadhaar_number,masked_id,full_name,dob,age,gender,mobile_number,bank_account,ifsc,address,village,taluka_block,district,state,payment_date,payment_amount,enrollment_date,land_acres,pds_benefit,monthly_electricity_bill
+PDS_LAND,999111222401,,Pds Land Strong Only,1970-01-01,55,M,9000000101,2111000001,SBIN0002,5 PDS Lane,Nashik,Taluka1,Nashik,Maharashtra,2026-02-20,800,2021-01-01,,1,1200
+PDS_BILL,999111222402,,Pds Bill Weak Only,1968-06-15,57,F,9000000102,2111000002,SBIN0002,6 PDS Lane,Nashik,Taluka1,Nashik,Maharashtra,2026-02-20,800,2021-01-01,,1,5000
+PDS_BOTH,999111222403,,Pds Land And Bill,1965-11-20,60,M,9000000103,2111000003,SBIN0002,7 PDS Lane,Nashik,Taluka1,Nashik,Maharashtra,2026-02-20,800,2021-01-01,,1,6000
+PDS_AGE,999111222404,,Pds Age Invalid,1950-01-01,115,F,9000000104,2111000004,SBIN0002,8 PDS Lane,Nashik,Taluka1,Nashik,Maharashtra,2026-02-20,800,2021-01-01,,0,

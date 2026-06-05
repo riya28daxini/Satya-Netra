@@ -1,0 +1,2 @@
+death_record_id,beneficiary_id,aadhaar_number,full_name,dob,date_of_death,gender,address,district,state
+D_PAY1,PAY1,999111222333,Pay After Death Case,1960-01-01,2025-06-01,M,1 Death Test Lane,Pune,Maharashtra

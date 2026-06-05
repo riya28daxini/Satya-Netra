@@ -1,0 +1,6 @@
+beneficiary_id,aadhaar_number,masked_id,full_name,dob,age,gender,mobile_number,bank_account,ifsc,address,village,taluka_block,district,state,payment_date,payment_amount,enrollment_date
+PAY1,999111222333,,Pay After Death Case,1960-01-01,66,M,9000000001,1111000011,SBIN0001,1 Death Test Lane,Pune City,Block A,Pune,Maharashtra,2026-03-15,5000,2020-01-01
+AGE1,999111222334,,Child Worker Invalid,2018-05-10,10,M,9000000002,1111000012,SBIN0001,2 Age Test Road,Pune City,Block A,Pune,Maharashtra,2026-02-10,1200,2024-01-01
+IDV1,999111222335,,Vikram Identity Alpha,1985-05-05,40,M,9911111101,CLUSTERIDV001,SBIN0001,10 Test Street Block 1,Pune City,Block A,Pune,Maharashtra,2026-02-12,2100,2022-01-01
+BM1,999111222336,,Bank Mob Cluster A,1972-03-03,53,M,8822222201,BMCLUSTERA01,SBIN0001,3 Cluster Road,Pune City,Block A,Pune,Maharashtra,2026-02-11,2000,2021-06-01
+BM2,999111222337,,Bank Mob Cluster B,1974-07-07,51,F,8822222201,BMCLUSTERA01,SBIN0001,4 Cluster Road,Pune City,Block A,Pune,Maharashtra,2026-02-14,2000,2021-06-01

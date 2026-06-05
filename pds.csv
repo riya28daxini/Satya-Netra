@@ -1,0 +1,4 @@
+beneficiary_id,aadhaar_number,masked_id,full_name,dob,age,gender,mobile_number,bank_account,ifsc,address,village,taluka_block,district,state,payment_date,payment_amount,enrollment_date
+B003,111122223335,,Ramesh K,1978-06-10,47,M,9876543211,1234567890,SBIN0001,12 Main Road House,Navgaon,Block A,Pune,Maharashtra,2026-02-13,1200,2022-01-03
+B006,111122223338,,Mohan Patil,1950-01-01,140,M,9123456789,6677889900,SBIN0003,Old Colony Line 2,Shivpur,Block C,Nashik,Maharashtra,2026-02-18,800,2020-09-10
+B008,111122223340,,Ajay Rao,1975-02-14,51,M,9012345678,8888666644,SBIN0004,Lane 3 Market Area,Shivpur,Block C,Nashik,Maharashtra,2026-03-03,950,2023-05-01

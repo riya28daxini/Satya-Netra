@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satya Netra — Fraud Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-emblem">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="url(#eg)" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="url(#eg)" stroke-width="1" stroke-dasharray="3 2"/>
+        <circle cx="16" cy="16" r="3" fill="url(#eg)"/>
+        <path d="M16 2v4M16 26v4M2 16h4M26 16h4" stroke="url(#eg)" stroke-width="1.5" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="eg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00E5FF"/><stop offset="1" stop-color="#0070F3"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">SATYA NETRA</span>
+      <span class="brand-sub">FRAUD INTELLIGENCE</span>
+    </div>
+  </div>
+  <div class="sys-status">
+    <span class="pulse-dot"></span>
+    <span class="sys-label">SYSTEM ONLINE</span>
+    <span class="sys-time mono" id="sys-clock">--:--:--</span>
+  </div>
+  <nav class="nav-list">
+    <button class="nav-item active" data-tab="tab-upload" data-title="Upload &amp; Configure" data-desc="Load scheme CSVs and run the detection pipeline">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 13V4m0 0L7 7m3-3l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15v1a2 2 0 002 2h10a2 2 0 002-2v-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="nav-label">Upload &amp; Config</span>
+      <span class="nav-arrow">›</span>
+    </button>
+    <button class="nav-item" data-tab="tab-dashboard" data-title="Intelligence Dashboard" data-desc="KPIs, risk distribution and anomaly breakdown">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      <span class="nav-label">Dashboard</span>
+      <span class="nav-arrow">›</span>
+    </button>
+    <button class="nav-item" data-tab="tab-state" data-title="State Analysis" data-desc="State-wise fraud intensity ranked by average score">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M3 15V5l5 3 4-4 5 4v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="nav-label">State Analysis</span>
+      <span class="nav-arrow">›</span>
+    </button>
+    <button class="nav-item" data-tab="tab-records" data-title="Records Search" data-desc="Search, filter and inspect beneficiary fraud records">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="nav-label">Records Search</span>
+      <span class="nav-arrow">›</span>
+    </button>
+    <button class="nav-item" data-tab="tab-model" data-title="ML Model" data-desc="Pipeline architecture, risk tiers and model configuration">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2M5.05 5.05l1.41 1.41M13.54 13.54l1.41 1.41M5.05 14.95l1.41-1.41M13.54 6.46l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="nav-label">ML Model</span>
+      <span class="nav-arrow">›</span>
+    </button>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="ministry-badge"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M10 2L3 7v11h5v-5h4v5h5V7L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Ministry of Rural Development</div>
+    <div class="version-tag mono">v2.1.0 · IFv200</div>
+  </div>
+</aside>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="page-context">
+        <h1 class="page-title" id="pg-title">Upload &amp; Configure</h1>
+        <p class="page-desc" id="pg-desc">Load scheme CSVs and run the detection pipeline</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="live-indicator"><span class="pulse-dot sm"></span><span class="live-label mono">LIVE</span></div>
+      <span class="clock-display mono" id="clock-display">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="content-area">
+
+    <!-- UPLOAD TAB -->
+    <section id="tab-upload" class="tab active">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="step-badge">01</span>
+              <h2 class="panel-title">Upload Scheme Data</h2>
+            </div>
+            <span class="chip neutral">REQUIRED</span>
+          </div>
+          <p class="panel-desc">Upload CSV exports for all four data sources. All files are required for cross-dataset fraud detection.</p>
+          <div class="file-list">
+            <div class="file-slot" id="frow-mnrega">
+              <div class="slot-tag tag-mn">MN</div>
+              <div class="slot-info"><span class="slot-name">MNREGA Workers</span><span class="slot-hint" id="fhint-mnrega">No file selected</span></div>
+              <label class="chip-btn" for="fi-mnrega">Browse</label>
+              <input type="file" id="fi-mnrega" accept=".csv" class="fi-hidden" />
+            </div>
+            <div class="file-slot" id="frow-pmkisan">
+              <div class="slot-tag tag-pk">PK</div>
+              <div class="slot-info"><span class="slot-name">PM-Kisan Farmers</span><span class="slot-hint" id="fhint-pmkisan">No file selected</span></div>
+              <label class="chip-btn" for="fi-pmkisan">Browse</label>
+              <input type="file" id="fi-pmkisan" accept=".csv" class="fi-hidden" />
+            </div>
+            <div class="file-slot" id="frow-pds">
+              <div class="slot-tag tag-pd">PD</div>
+              <div class="slot-info"><span class="slot-name">PDS Ration Cards</span><span class="slot-hint" id="fhint-pds">No file selected</span></div>
+              <label class="chip-btn" for="fi-pds">Browse</label>
+              <input type="file" id="fi-pds" accept=".csv" class="fi-hidden" />
+            </div>
+            <div class="file-slot" id="frow-death">
+              <div class="slot-tag tag-dr">DR</div>
+              <div class="slot-info"><span class="slot-name">Death Records</span><span class="slot-hint" id="fhint-death">No file selected</span></div>
+              <label class="chip-btn" for="fi-death">Browse</label>
+              <input type="file" id="fi-death" accept=".csv" class="fi-hidden" />
+            </div>
+            <div class="file-slot optional" id="frow-config">
+              <div class="slot-tag tag-cf">CF</div>
+              <div class="slot-info"><span class="slot-name">Config JSON <em class="opt-tag">OPTIONAL</em></span><span class="slot-hint" id="fhint-config">Uses default thresholds</span></div>
+              <label class="chip-btn" for="fi-config">Browse</label>
+              <input type="file" id="fi-config" accept=".json" class="fi-hidden" />
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-primary" id="upload-btn">
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M10 3v9m0-9L7 6m3-3l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14v1a2 2 0 002 2h10a2 2 0 002-2v-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Upload All Files
+            </button>
+            <span id="upload-status" class="status-text"></span>
+          </div>
+          <div id="upload-resp" class="code-block" style="display:none">
+            <div class="code-bar"><span class="code-label">UPLOAD RESPONSE</span></div>
+            <pre id="upload-pre"></pre>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="step-badge danger">02</span>
+              <h2 class="panel-title">Run Detection Engine</h2>
+            </div>
+            <span class="chip danger">PIPELINE</span>
+          </div>
+          <p class="panel-desc">Execute the full Satya Netra pipeline. Isolation Forest anomaly scoring is applied across all cross-linked beneficiary records.</p>
+          <div class="feature-list">
+            <div class="feature-row"><span class="feat-dot"></span><span>Model: Isolation Forest (unsupervised)</span></div>
+            <div class="feature-row"><span class="feat-dot"></span><span>Input: Graph + rule-engineered feature vectors</span></div>
+            <div class="feature-row"><span class="feat-dot"></span><span>Output: Weighted rule ‖ ML fraud score (0–100)</span></div>
+            <div class="feature-row"><span class="feat-dot"></span><span>Anomalies: 7 rule detectors cross-scheme</span></div>
+          </div>
+          <button id="run-btn" class="btn-danger full">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+            Run Satya Netra Detection
+          </button>
+          <span id="run-status" class="status-text block-stat"></span>
+          <div class="code-block" style="margin-top:1.1rem">
+            <div class="code-bar"><span class="code-label">UPLOAD STATUS</span></div>
+            <pre id="upload-status-pre" style="max-height:150px;overflow-y:auto;font-size:.7rem"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD TAB -->
+    <section id="tab-dashboard" class="tab">
+      <div class="kpi-row">
+        <article class="kpi-card">
+          <div class="kpi-glow blue"></div>
+          <div class="kpi-icon blue"><svg viewBox="0 0 20 20" fill="none"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 17c0-2.8 2.7-5 6-5s6 2.2 6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="5" r="2" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <div class="kpi-body"><span class="kpi-label">Total Records</span><span class="kpi-val mono" id="kpi-total">—</span></div>
+        </article>
+        <article class="kpi-card edge-critical">
+          <div class="kpi-glow red"></div>
+          <div class="kpi-icon red"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3L2 17h16L10 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4M10 14v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="kpi-body"><span class="kpi-label">Critical Risk</span><span class="kpi-val mono critical-val" id="kpi-critical">—</span></div>
+        </article>
+        <article class="kpi-card edge-high">
+          <div class="kpi-glow orange"></div>
+          <div class="kpi-icon orange"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2v8M10 14v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <div class="kpi-body"><span class="kpi-label">High Risk</span><span class="kpi-val mono high-val" id="kpi-high">—</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-glow cyan"></div>
+          <div class="kpi-icon cyan"><svg viewBox="0 0 20 20" fill="none"><path d="M2 12h3l3 4 4-10 3 6h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kpi-body"><span class="kpi-label">Avg Fraud Score</span><span class="kpi-val mono" id="kpi-avg">—</span></div>
+        </article>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Anomaly Breakdown</h2>
+            <button id="btn-refresh-summary" class="chip-btn"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M4 10a6 6 0 1112 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 10l-2-2 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button>
+          </div>
+          <div id="anomaly-grid" class="anomaly-grid">
+            <div class="empty-msg" id="anomaly-empty"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="12" stroke="var(--c-border)" stroke-width="1.5"/><path d="M15 9v8M15 20v1.5" stroke="var(--c-border)" stroke-width="2" stroke-linecap="round"/></svg><p>Run detection to view anomaly breakdown</p></div>
+          </div>
+          <pre id="summary-box" style="display:none;margin-top:.75rem;font-size:.7rem"></pre>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Risk Distribution</h2>
+            <span class="chip neutral">BY SCORE BAND</span>
+          </div>
+          <div class="risk-chart-wrap">
+            <div class="empty-msg" id="risk-empty"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="2" y="15" width="7" height="13" rx="1.5" stroke="var(--c-border)" stroke-width="1.5"/><rect x="11" y="9" width="7" height="19" rx="1.5" stroke="var(--c-border)" stroke-width="1.5"/><rect x="20" y="4" width="7" height="24" rx="1.5" stroke="var(--c-border)" stroke-width="1.5"/></svg><p>Load records to view distribution</p></div>
+            <div id="risk-bars" style="display:none;width:100%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATE TAB -->
+    <section id="tab-state" class="tab">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">State-wise Fraud Intensity</h2>
+          <span class="chip neutral">SORTED BY AVG SCORE ↓</span>
+        </div>
+        <p class="panel-desc">Bar length represents average fraud score per state. Colour indicates risk tier.</p>
+        <div id="state-chart" class="state-chart-wrap"></div>
+      </div>
+    </section>
+
+    <!-- RECORDS TAB -->
+    <section id="tab-records" class="tab">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Beneficiary Records</h2>
+          <button id="btn-load-records" class="chip-btn"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M4 10a6 6 0 1112 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 10l-2-2 2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Load / Refresh</button>
+        </div>
+        <div class="search-bar">
+          <div class="select-wrap"><svg class="ctrl-icon" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M5 10h10M7 15h6" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/></svg><select id="search-field"><option value="all">Any Field</option><option value="beneficiary_id">Beneficiary ID</option><option value="full_name">Name</option><option value="state">State</option><option value="district">District</option><option value="risk_level">Risk Level</option><option value="schemes">Scheme</option><option value="triggered_anomalies">Anomaly Type</option></select></div>
+          <div class="input-wrap"><svg class="ctrl-icon" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="#64748b" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search-input" type="text" placeholder="Search records…" /></div>
+          <span id="rec-count" class="rec-count mono">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table id="results-table">
+            <thead><tr><th>Beneficiary ID</th><th>Name</th><th>State</th><th>District</th><th>Risk Level</th><th>Fraud Score</th><th>Anomalies</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div id="tbl-empty" class="empty-msg tbl-empty"><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="3" y="3" width="28" height="28" rx="4" stroke="var(--c-border)" stroke-width="1.5"/><path d="M9 14h16M9 19h11" stroke="var(--c-border)" stroke-width="2" stroke-linecap="round"/></svg><p>Upload data and run detection to view records</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODEL TAB -->
+    <section id="tab-model" class="tab">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Detection Pipeline</h2>
+            <span class="chip info">ISOLATION FOREST</span>
+          </div>
+          <p class="panel-desc">Satya Netra fuses graph-topology features with seven rule-based anomaly signals for unsupervised fraud scoring.</p>
+          <div class="pipeline">
+            <div class="pipe-step"><div class="pipe-num">01</div><div class="pipe-line"></div><div class="pipe-text"><strong>Data Ingestion</strong><p>Load MNREGA, PM-Kisan, PDS &amp; Death Records CSVs via preprocessing pipeline</p></div></div>
+            <div class="pipe-step"><div class="pipe-num">02</div><div class="pipe-line"></div><div class="pipe-text"><strong>Cross-Scheme Matching</strong><p>Deduplicate and link beneficiaries via fuzzy name + DOB matching across datasets</p></div></div>
+            <div class="pipe-step"><div class="pipe-num">03</div><div class="pipe-line"></div><div class="pipe-text"><strong>Graph Feature Engineering</strong><p>Shared bank account &amp; mobile number cluster detection via entity graph analysis</p></div></div>
+            <div class="pipe-step"><div class="pipe-num">04</div><div class="pipe-line"></div><div class="pipe-text"><strong>Rule-Based Anomaly Signals</strong><p>7 detectors: payment-after-death, age impossibility, identity variation, bank/mobile clusters, address duplication</p></div></div>
+            <div class="pipe-step"><div class="pipe-num">05</div><div class="pipe-line"></div><div class="pipe-text"><strong>Isolation Forest Scoring</strong><p>Unsupervised ML anomaly detection on 13 combined feature vectors (n_estimators=200)</p></div></div>
+            <div class="pipe-step active"><div class="pipe-num active">06</div><div class="pipe-line last"></div><div class="pipe-text"><strong>Final Fraud Score (0–100)</strong><p>Weighted blend: rule_score × 0.6 + ML_score × 0.4 → risk tier classification</p></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2 class="panel-title">Risk Tier Reference</h2><span class="chip neutral">THRESHOLDS</span></div>
+          <div class="tier-list">
+            <div class="tier-row"><span class="risk-badge critical">CRITICAL</span><span class="tier-score mono">80–100</span><span class="tier-note">Payment after death, confirmed identity fraud</span></div>
+            <div class="tier-row"><span class="risk-badge high">HIGH</span><span class="tier-score mono">60–79</span><span class="tier-note">Identity variation, duplicate linkage cluster</span></div>
+            <div class="tier-row"><span class="risk-badge medium">MEDIUM</span><span class="tier-score mono">35–59</span><span class="tier-note">Shared bank / mobile, moderate anomaly signals</span></div>
+            <div class="tier-row"><span class="risk-badge low">LOW</span><span class="tier-score mono">0–34</span><span class="tier-note">Normal status — no significant anomaly flags</span></div>
+          </div>
+          <div class="sect-divider"></div>
+          <div class="panel-header"><h2 class="panel-title">Model Configuration</h2></div>
+          <div class="prop-list">
+            <div class="prop-row"><span class="prop-k">Algorithm</span><span class="prop-v mono">Isolation Forest</span></div>
+            <div class="prop-row"><span class="prop-k">Learning type</span><span class="prop-v mono">Unsupervised</span></div>
+            <div class="prop-row"><span class="prop-k">Estimators</span><span class="prop-v mono">200 trees</span></div>
+            <div class="prop-row"><span class="prop-k">Contamination</span><span class="prop-v mono">0.08 (configurable)</span></div>
+            <div class="prop-row"><span class="prop-k">Feature vectors</span><span class="prop-v mono">13 · Graph + Rule-based</span></div>
+            <div class="prop-row"><span class="prop-k">Rule weight</span><span class="prop-v mono">0.6</span></div>
+            <div class="prop-row"><span class="prop-k">ML weight</span><span class="prop-v mono">0.4</span></div>
+          </div>
+          <div class="sect-divider"></div>
+          <div class="panel-header"><h2 class="panel-title">Rule Weights</h2></div>
+          <div class="prop-list">
+            <div class="prop-row"><span class="prop-k">Payment after death</span><span class="prop-v mono critical-val">45 + 25 bonus pts</span></div>
+            <div class="prop-row"><span class="prop-k">Age impossibility</span><span class="prop-v mono high-val">18 pts</span></div>
+            <div class="prop-row"><span class="prop-k">Bank+mobile cluster</span><span class="prop-v mono high-val">16 pts</span></div>
+            <div class="prop-row"><span class="prop-k">Identity variation</span><span class="prop-v mono medium-val">14 pts</span></div>
+            <div class="prop-row"><span class="prop-k">Same bank account</span><span class="prop-v mono medium-val">10 pts</span></div>
+            <div class="prop-row"><span class="prop-k">Same mobile</span><span class="prop-v mono medium-val">10 pts</span></div>
+            <div class="prop-row"><span class="prop-k">Address duplication</span><span class="prop-v mono">8 pts</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast-zone" class="toast-zone"></div>
+<div id="spinner-overlay" class="spinner-overlay" style="display:none">
+  <div class="spinner-panel">
+    <div class="spinner-rings"><div class="sr sr1"></div><div class="sr sr2"></div><div class="sr sr3"></div></div>
+    <span id="spinner-msg" class="spinner-text">Running detection…</span>
+    <div class="spinner-dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

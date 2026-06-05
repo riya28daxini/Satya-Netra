@@ -1,0 +1,9 @@
+beneficiary_id,aadhaar_number,masked_id,full_name,dob,age,gender,mobile_number,bank_account,ifsc,address,village,taluka_block,district,state,scheme_name,payment_date,payment_amount,enrollment_date
+B001,111122223333,,Ramesh Kumar,1978-06-10,47,M,9876543210,1234567890,SBIN0001,House 12 Main Road,Navgaon,Block A,Pune,Maharashtra,MNREGA,2026-02-11,2100,2022-01-01
+B002,111122223334,,R. Kumar,1978-06-10,47,M,9876543210,1234567890,SBIN0001,H.12 Main Rd,Navgaon,Block A,Pune,Maharashtra,PM-Kisan,2026-02-12,2000,2022-01-02
+B003,111122223335,,Ramesh K,1978-06-10,47,M,9876543211,1234567890,SBIN0001,12 Main Road House,Navgaon,Block A,Pune,Maharashtra,PDS,2026-02-13,1200,2022-01-03
+B004,111122223336,,Sita Devi,1960-03-05,66,F,9999999999,7777000011,SBIN0002,Ward 4 Ganesh Nagar,Navgaon,Block B,Pune,Maharashtra,MNREGA,2026-02-10,1800,2021-10-20
+B005,111122223337,,Sita D.,1960-03-05,66,F,9999999999,7777000011,SBIN0002,Ward-4,Navgaon,Block B,Pune,Maharashtra,PM-Kisan,2026-02-15,1800,2021-10-21
+B006,111122223338,,Mohan Patil,1950-01-01,140,M,9123456789,6677889900,SBIN0003,Old Colony Line 2,Shivpur,Block C,Nashik,Maharashtra,PDS,2026-02-18,800,2020-09-10
+B007,111122223339,,Anita Rao,1998-12-20,27,F,9012345678,8888666644,SBIN0004,Lane 3 Market Area,Shivpur,Block C,Nashik,Maharashtra,MNREGA,2026-03-02,1900,2023-05-01
+B008,111122223340,,Ajay Rao,1975-02-14,51,M,9012345678,8888666644,SBIN0004,Lane 3 Market Area,Shivpur,Block C,Nashik,Maharashtra,PDS,2026-03-03,950,2023-05-01

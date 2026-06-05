@@ -1,0 +1,24 @@
+{
+  "thresholds": {
+    "shared_bank_min_beneficiaries": 3,
+    "shared_mobile_min_beneficiaries": 3,
+    "shared_address_min_beneficiaries": 4,
+    "fuzzy_name_similarity": 82,
+    "address_similarity": 80,
+    "high_land_threshold_acres": 50,
+    "high_electricity_bill_threshold": 3000
+  },
+  "age_rules": {
+    "MNREGA": { "min_age": 18, "max_age": 100 },
+    "PM-Kisan": { "min_age": 18, "max_age": 95 },
+    "PDS": { "min_age": 0, "max_age": 110 }
+  },
+  "iso_forest_contamination": 0.08,
+  "iso_forest_random_state": 42,
+  "scoring": {
+    "rule_score_weight": 0.6,
+    "model_score_weight": 0.4,
+    "payment_after_death_bonus": 25,
+    "high_severity_rule_bonus": 10
+  }
+}

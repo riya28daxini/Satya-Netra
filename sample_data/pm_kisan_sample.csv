@@ -1,0 +1,4 @@
+beneficiary_id,aadhaar_number,masked_id,full_name,dob,age,gender,mobile_number,bank_account,ifsc,address,village,taluka_block,district,state,payment_date,payment_amount,enrollment_date,land_acres
+B002,111122223334,,R. Kumar,1978-06-10,47,M,9876543210,1234567890,SBIN0001,H.12 Main Rd,Navgaon,Block A,Pune,Maharashtra,2026-02-12,2000,2022-01-02,70
+B005,111122223337,,Sita D.,1960-03-05,66,F,9999999999,7777000011,SBIN0002,Ward-4,Navgaon,Block B,Pune,Maharashtra,2026-02-15,1800,2021-10-21,5
+B009,111122223340,,Ajay Pm Land Both,1975-02-14,51,M,9011111122,8888666645,SBIN0004,Lane 9 PM Area,Shivpur,Block C,Nashik,Maharashtra,2026-03-02,950,2023-05-01,80
